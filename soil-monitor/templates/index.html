@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>土壤温湿度检测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body data-device-id="{{ default_device_id }}">
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>土壤温湿度检测系统</h1>
+          <p>Flask + SQLite + micro:bit</p>
+        </div>
+        <div id="status-badge" class="badge idle">等待数据</div>
+      </header>
+
+      <section class="cards">
+        <article class="card">
+          <h2>实时温度</h2>
+          <p class="value"><span id="temp-value">--</span><span class="unit">°C</span></p>
+          <p class="meta">更新时间：<span id="updated-at">--</span></p>
+        </article>
+
+        <article class="card">
+          <h2>实时湿度</h2>
+          <p class="value"><span id="moisture-pct">--</span><span class="unit">%</span></p>
+          <p class="meta">原始值：<span id="moisture-raw">--</span></p>
+        </article>
+
+        <article class="card">
+          <h2>告警状态</h2>
+          <p id="alert-state" class="alert normal">正常</p>
+          <ul id="alert-list" class="alert-list">
+            <li>暂无告警</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card threshold">
+        <h2>阈值设置</h2>
+        <form id="threshold-form">
+          <div class="grid">
+            <label>
+              温度最小值
+              <input id="temp-min" type="number" step="0.1" required>
+            </label>
+            <label>
+              温度最大值
+              <input id="temp-max" type="number" step="0.1" required>
+            </label>
+            <label>
+              湿度最小值
+              <input id="moisture-min" type="number" step="0.1" min="0" max="100" required>
+            </label>
+            <label>
+              湿度最大值
+              <input id="moisture-max" type="number" step="0.1" min="0" max="100" required>
+            </label>
+          </div>
+          <button type="submit">保存阈值</button>
+          <p id="form-message" class="meta"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>历史记录（最近 100 条）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>温度(°C)</th>
+                <th>湿度(%)</th>
+                <th>湿度(raw)</th>
+                <th>告警</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr>
+                <td colspan="5" class="empty">暂无数据</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
